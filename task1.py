@@ -86,7 +86,7 @@ Preprocesses text:
     - replacement of links can be defined (either replaces with "urltoken" or removes it)
     - returns lower-cased, lemmatized text with replaced (or removed) links, html components and punctuation
 """
-def preproccess_text(text, replace_url=True):
+def preproccess_text(text, replace_url=False):
     urltoken = " "
     if replace_url: urltoken = " urltoken "
 
@@ -188,7 +188,8 @@ data = prepare_data(data)
 data = data[data["n_words"] <= 20_000]
 
 # ------------------------------------------ CLEAN DATA ------------------------------------------------- #
-data["Processed"] = data["Email Text"].apply(preproccess_text)
+data["processed_url"] = data["Email Text"].apply(preproccess_text, replace_url=True)
+data["processed_nourl"] = data["Email Text"].apply(preproccess_text)
 
 # ---------------------------------------- ANONYMISE DATA ----------------------------------------------- #
 sample = data.sample(200, random_state=42).copy()
