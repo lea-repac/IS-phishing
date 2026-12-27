@@ -18,7 +18,7 @@ import stanza
 
 # FUNCTIONS
 # ======================================= EXPLORING DATA ============================================= #
-from datasets import load_dataset
+from datasets import load_dataset # datasets...kniznica Hugging Face, load_dataset pa je funcija znotraj te kniznice
 
 # loading datasets
 dataset = load_dataset('zefang-liu/phishing-email-dataset')

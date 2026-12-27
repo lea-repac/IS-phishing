@@ -1,0 +1,2 @@
+Model,Device,Sample Size,Random State,Phishing Label 1,Safe Label 1,Phishing Label 2,Safe Label 2,Model Loading Time (s),Safe Emails,Phishing Emails,PyTorch Version
+facebook/bart-large-mnli,cpu,500,42,phishing email,legitimate email,a deceptive email intended to steal sensitive information,a safe and trustworthy email,0.9053917920100503,323,177,2.15.0
