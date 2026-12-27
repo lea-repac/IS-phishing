@@ -33,7 +33,7 @@ DATA (unprocessed):
 print(data.shape) # (18650, 3)
 print(data["Email Type"].value_counts()) # Safe Email-11322, Phishing Email-7328
 
-# tu naredimo še preštevanje classov itd, to je v analizi, tu ni treba
+# tu naredimo se prestevanje classov itd, to je v analizi, tu ni treba
 
 """
 Removes missing and duplicated texst
