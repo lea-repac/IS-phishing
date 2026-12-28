@@ -1088,3 +1088,26 @@ Mean Time per Email (s)     0.013492
 dtype: float64
 
 All results successfully saved.
+
+
+pa se za label3 in label4 :
+...
+Labels 3 execution time: 765.3008761670208 seconds
+...
+Labels 4 execution time: 764.4902777079842 seconds
+          accuracy  precision  ...  Execution Time (s)  Mean Time per Email (s)
+Labels 1     0.648   0.504000  ...          741.547567                 1.483061
+Labels 2     0.542   0.331169  ...          748.294621                 1.496553
+Labels 3     0.644   0.333333  ...          765.300876                 1.530566
+Labels 4     0.644   0.492308  ...          764.490278                 1.528950
+
+[4 rows x 12 columns]
+          accuracy  precision  ...  Execution Time (s)  Mean Time per Email (s)
+Labels 1     0.000   0.000000  ...            0.000000                 0.000000
+Labels 2    -0.106  -0.172831  ...            6.747055                 0.013492
+Labels 3    -0.004  -0.170667  ...           23.753310                 0.047506
+Labels 4    -0.004  -0.011692  ...           22.942711                 0.045889
+
+[4 rows x 12 columns]
+
+All results successfully saved.

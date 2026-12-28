@@ -18,7 +18,13 @@ test_data = pd.read_parquet("data/test.parquet")
 # 1. ZERO SHOT BASELINE
 # random_state=42 zagotavlja ponovljivost eksperimenta...pri obeh naborih kandidatnih oznak 
 # bova uporabili popolnoma enak vzorec!
-zero_shot_data = test_data.sample(n=500, random_state=42) # uzameva random 500 sporocil iz test_data
+# zero_shot_data = test_data.sample(n=500, random_state=42) # uzameva random 500 sporocil iz test_data
+zero_shot_data = pd.read_csv("zero_shot_predictions.csv") # to uporabim pri dodatnih skperimentih za label3 in label4
+assert len(zero_shot_data) == 500, "Expected exactly 500 emails"
+assert zero_shot_data["Test Index"].is_unique, "Duplicate test indices"
+assert zero_shot_data["Email Text"].notna().all(), "Missing email texts"
+assert zero_shot_data["Prediction 1"].notna().all()
+assert zero_shot_data["Prediction 2"].notna().all()
 
 print("Class distribution in selected sample:")
 print(zero_shot_data["Email Type"].value_counts())
@@ -48,14 +54,24 @@ loading_time = time.perf_counter() - start_loading
 print("Model loading time:", loading_time, "seconds")
 
 # dodajanje kandidatnih oznak (vsaj dve)
-labels_1 = [
+labels_1 = [ # Neposredno poimenovanje razredov
     "phishing email",
     "legitimate email"
 ]
 # ali pa...
-labels_2 = [
+labels_2 = [ # Opis razredov
     "a deceptive email intended to steal sensitive information",
     "a safe and trustworthy email"
+]
+# in pa...
+labels_3 = [ # prisotnost mocnih signalov
+    "an email that contains no evidence of knowledge of non-public information",
+    "an email that demonstrates knowledge of non-public information about the recipient"
+]
+
+labels_4 = [ # namen komunikacije in manipulacija
+    "an email attempting to manipulate the recipient into taking an unsafe action",
+    "an email intended to communicate information without deceptive intent"
 ]
 """
 s tem bova preverili ali natancnejsi semanticni opis razreda vpliva na 
@@ -100,6 +116,7 @@ def zero_shot_classification(texts, candidate_labels):
 #predictions_2, phishing_scores_2 = zero_shot_classification(texts, labels_2)
 
 # Klasifikacija s prvim naborom oznak
+"""
 print("\nStarting classification with Labels 1")
 start_1 = time.perf_counter()
 predictions_1, phishing_scores_1, execution_times_1 = zero_shot_classification(texts, labels_1)
@@ -113,7 +130,22 @@ start_2 = time.perf_counter()
 predictions_2, phishing_scores_2, execution_times_2 = zero_shot_classification(texts, labels_2)
 time_2 = time.perf_counter() - start_2
 print("Labels 2 execution time:", time_2, "seconds")
+"""
 
+# Klasifikacija s tretjim naborom oznak
+print("\nStarting classification with Labels 3")
+start_3 = time.perf_counter()
+predictions_3, phishing_scores_3, execution_times_3 = zero_shot_classification(texts, labels_3)
+time_3 = time.perf_counter() - start_3
+print("Labels 3 execution time:", time_3, "seconds")
+
+
+# Klasifikacija s cetrtim naborom oznak
+print("\nStarting classification with Labels 4")
+start_4 = time.perf_counter()
+predictions_4, phishing_scores_4, execution_times_4 = zero_shot_classification(texts, labels_4)
+time_4 = time.perf_counter() - start_4
+print("Labels 4 execution time:", time_4, "seconds")
 
 """
 "BART-ov zero-shot pipeline samodejno krajša predolga vhodna besedila, da skupaj s 
@@ -174,7 +206,7 @@ def evaluate(true_labels, predictions, phishing_scores):
         )
     }
 
-
+"""
 results_1 = evaluate(true_labels, predictions_1, phishing_scores_1)
 results_2 = evaluate(true_labels, predictions_2, phishing_scores_2)
 
@@ -198,9 +230,40 @@ print(results)
 # razlika
 difference = results.loc["Labels 2"] - results.loc["Labels 1"]
 print(difference)
+"""
+
+results_3 = evaluate(true_labels, predictions_3, phishing_scores_3)
+results_4 = evaluate(true_labels, predictions_4, phishing_scores_4)
+
+# Rezultati novih eksperimentov
+new_results = pd.DataFrame(
+    [results_3, results_4],
+    index=["Labels 3", "Labels 4"]
+)
+
+new_results["Execution Time (s)"] = [time_3, time_4]
+
+new_results["Mean Time per Email (s)"] = [
+    sum(execution_times_3) / len(execution_times_3),
+    sum(execution_times_4) / len(execution_times_4)
+]
+
+# Nalaganje rezultatov prejsnjih eksperimentov
+old_results = pd.read_csv("zero_shot_metrics.csv", index_col=0)
+
+# Zdruzevanje rezultatov vseh stirih eksperimentov
+results = pd.concat([old_results, new_results])
+
+print(results)
+
+# Primerjava vseh eksperimentov z Labels 1
+difference = results.subtract(results.loc["Labels 1"], axis=1)
+
+print(difference)
 
 
 # SHRANJEVANJE REZULTATOU
+"""
 zero_shot_data = zero_shot_data.copy()
 
 # originalni indeks sporocila v testni mnozici
@@ -258,5 +321,55 @@ experiment = pd.DataFrame([{
 }])
 
 experiment.to_csv("zero_shot_experiment.csv", index=False)
+
+print("\nAll results successfully saved.")
+"""
+
+
+# SHRANJEVANJE REZULTATOU
+
+zero_shot_data["Prediction 3"] = predictions_3
+zero_shot_data["Prediction 4"] = predictions_4
+
+zero_shot_data["Phishing Score 3"] = phishing_scores_3
+zero_shot_data["Phishing Score 4"] = phishing_scores_4
+
+zero_shot_data["Execution Time 3 (s)"] = execution_times_3
+zero_shot_data["Execution Time 4 (s)"] = execution_times_4
+
+zero_shot_data["Correct 3"] = (
+    zero_shot_data["Email Type"] == zero_shot_data["Prediction 3"]
+)
+
+zero_shot_data["Correct 4"] = (
+    zero_shot_data["Email Type"] == zero_shot_data["Prediction 4"]
+)
+
+# Ali se napovedi vseh stirih eksperimentov ujemajo
+zero_shot_data["Agreement All"] = (
+    (zero_shot_data["Prediction 1"] == zero_shot_data["Prediction 2"]) &
+    (zero_shot_data["Prediction 1"] == zero_shot_data["Prediction 3"]) &
+    (zero_shot_data["Prediction 1"] == zero_shot_data["Prediction 4"])
+)
+
+# Shranjevanje zdruzenih rezultatov
+zero_shot_data.to_csv("zero_shot_predictions_all.csv", index=False)
+
+results.to_csv("zero_shot_metrics_all.csv")
+
+difference.to_csv("zero_shot_difference_all.csv")
+
+# Dopolnitev nastavitev eksperimenta
+experiment = pd.read_csv("zero_shot_experiment.csv")
+
+experiment["Phishing Label 3"] = labels_3[0]
+experiment["Safe Label 3"] = labels_3[1]
+
+experiment["Phishing Label 4"] = labels_4[0]
+experiment["Safe Label 4"] = labels_4[1]
+
+experiment["Additional Model Loading Time (s)"] = loading_time
+
+experiment.to_csv("zero_shot_experiment_all.csv", index=False)
 
 print("\nAll results successfully saved.")
