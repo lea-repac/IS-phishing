@@ -119,6 +119,17 @@ Poti so relativne glede na mapo projekta `IS-phishing`.
 | Random Forest (skip-gram, 300) | `saved_models/W2V/skip-gram/300/w2v_skip-gram_300_Random Forest.joblib` |
 | Gradient Boosting (skip-gram, 300) | `saved_models/W2V/skip-gram/300/w2v_skip-gram_300_Gradient Boosting.joblib` |
 
+### GloVe
+
+| Vsebina | Pot |
+|---|---|
+| Logistic regression (GloVe, 100) | `saved_models/glove/glove_Logistic regression.joblib` |
+| Linear SVM (GloVe, 100) | `saved_models/glove/glove_Linear SVM.joblib` |
+| Naive Bayes (GloVe, 100) | `saved_models/glove/glove_Naive Bayes.joblib` |
+| Random Forest (GloVe, 100) | `saved_models/glove/glove_Random Forest.joblib` |
+| Gradient Boosting (GloVe, 100) | `saved_models/glove/glove_Gradient Boosting.joblib` |
+| Rezultati GloVe | `saved_models/glove/results_glove.joblib` |
+
 ### Rezultati
 
 | Vsebina | Pot |
