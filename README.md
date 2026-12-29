@@ -40,6 +40,11 @@ model = load_model("<IME MODELA>")
 vectorizer = load_model("<IME VECTORIZERJA>")
 w2v = Word2Vec.load(str(MODEL_DIR / "IME W2V MODELA"))
 results = load_model("IME RESULTATA")
+
+# recimo:
+vectorizer = load_model("TF-IDF/tuned/tuned_vectorizer_Linear_SVM")
+svm = load_model("TF-IDF/tuned/tuned_Linear_SVM")
+w2v = load_model("W2V/CBOW/300/word2vec_CBOW_300.model")
 ```
 
 Na voljo so:
@@ -69,72 +74,81 @@ Na voljo so:
 
 Poti so relativne glede na mapo projekta `IS-phishing`.
 
+
 ### TF-IDF
 
-| Vsebina | Pot |
+| Vsebina | Ime za `load_model` |
 |---|---|
-| Vektorizator (brez URL) | `saved_models/TF-IDF/nourl/vectorizer_nonurl.joblib` |
-| Logistic regression (brez URL) | `saved_models/TF-IDF/nourl/TF-IDF_nourl_Logistic regression.joblib` |
-| Linear SVM (brez URL) | `saved_models/TF-IDF/nourl/TF-IDF_nourl_Linear SVM.joblib` |
-| Naive Bayes (brez URL) | `saved_models/TF-IDF/nourl/TF-IDF_nourl_Naive Bayes.joblib` |
-| Random Forest (brez URL) | `saved_models/TF-IDF/nourl/TF-IDF_nourl_Random Forest.joblib` |
-| Gradient Boosting (brez URL) | `saved_models/TF-IDF/nourl/TF-IDF_nourl_Gradient Boosting.joblib` |
-| Vektorizator (token URL) | `saved_models/TF-IDF/url/vectorizer_url.joblib` |
-| Logistic regression (token URL) | `saved_models/TF-IDF/url/TF-IDF_url_Logistic regression.joblib` |
-| Linear SVM (token URL) | `saved_models/TF-IDF/url/TF-IDF_url_Linear SVM.joblib` |
-| Naive Bayes (token URL) | `saved_models/TF-IDF/url/TF-IDF_url_Naive Bayes.joblib` |
-| Random Forest (token URL) | `saved_models/TF-IDF/url/TF-IDF_url_Random Forest.joblib` |
-| Gradient Boosting (token URL) | `saved_models/TF-IDF/url/TF-IDF_url_Gradient Boosting.joblib` |
+| Vektorizator (brez URL) | `TF-IDF/nourl/vectorizer_nonurl` |
+| Logistic regression (brez URL) | `TF-IDF/nourl/TF-IDF_nourl_Logistic regression` |
+| Linear SVM (brez URL) | `TF-IDF/nourl/TF-IDF_nourl_Linear SVM` |
+| Naive Bayes (brez URL) | `TF-IDF/nourl/TF-IDF_nourl_Naive Bayes` |
+| Random Forest (brez URL) | `TF-IDF/nourl/TF-IDF_nourl_Random Forest` |
+| Gradient Boosting (brez URL) | `TF-IDF/nourl/TF-IDF_nourl_Gradient Boosting` |
+| Vektorizator (token URL) | `TF-IDF/url/vectorizer_url` |
+| Logistic regression (token URL) | `TF-IDF/url/TF-IDF_url_Logistic regression` |
+| Linear SVM (token URL) | `TF-IDF/url/TF-IDF_url_Linear SVM` |
+| Naive Bayes (token URL) | `TF-IDF/url/TF-IDF_url_Naive Bayes` |
+| Random Forest (token URL) | `TF-IDF/url/TF-IDF_url_Random Forest` |
+| Gradient Boosting (token URL) | `TF-IDF/url/TF-IDF_url_Gradient Boosting` |
+
+### TF-IDF z izbranimi hiperparametri
+
+Vsak model potrebuje svoj vektorizator.
+
+| Vsebina | Ime za `load_model` |
+|---|---|
+| Logistic regression | `TF-IDF/tuned/tuned_Logistic_regression` |
+| Vektorizator za Logistic regression | `TF-IDF/tuned/tuned_vectorizer_Logistic_regression` |
+| Linear SVM | `TF-IDF/tuned/tuned_Linear_SVM` |
+| Vektorizator za Linear SVM | `TF-IDF/tuned/tuned_vectorizer_Linear_SVM` |
+| Časi učenja | `TF-IDF/tuned/train_times` |
 
 ### Word2Vec
 
-| Vsebina | Pot |
+| Vsebina | Ime za `load_model` |
 |---|---|
-| Model Word2Vec (CBOW, 100) | `saved_models/W2V/CBOW/100/word2vec_CBOW_100.model` |
-| Logistic regression (CBOW, 100) | `saved_models/W2V/CBOW/100/w2v_CBOW_100_Logistic regression.joblib` |
-| Linear SVM (CBOW, 100) | `saved_models/W2V/CBOW/100/w2v_CBOW_100_Linear SVM.joblib` |
-| Naive Bayes (CBOW, 100) | `saved_models/W2V/CBOW/100/w2v_CBOW_100_Naive Bayes.joblib` |
-| Random Forest (CBOW, 100) | `saved_models/W2V/CBOW/100/w2v_CBOW_100_Random Forest.joblib` |
-| Gradient Boosting (CBOW, 100) | `saved_models/W2V/CBOW/100/w2v_CBOW_100_Gradient Boosting.joblib` |
-| Model Word2Vec (CBOW, 300) | `saved_models/W2V/CBOW/300/word2vec_CBOW_300.model` |
-| ↳ vektorji besed, naložijo se samodejno | `saved_models/W2V/CBOW/300/word2vec_CBOW_300.model.wv.vectors.npy` |
-| ↳ uteži, naložijo se samodejno | `saved_models/W2V/CBOW/300/word2vec_CBOW_300.model.syn1neg.npy` |
-| Logistic regression (CBOW, 300) | `saved_models/W2V/CBOW/300/w2v_CBOW_300_Logistic regression.joblib` |
-| Linear SVM (CBOW, 300) | `saved_models/W2V/CBOW/300/w2v_CBOW_300_Linear SVM.joblib` |
-| Naive Bayes (CBOW, 300) | `saved_models/W2V/CBOW/300/w2v_CBOW_300_Naive Bayes.joblib` |
-| Random Forest (CBOW, 300) | `saved_models/W2V/CBOW/300/w2v_CBOW_300_Random Forest.joblib` |
-| Gradient Boosting (CBOW, 300) | `saved_models/W2V/CBOW/300/w2v_CBOW_300_Gradient Boosting.joblib` |
-| Model Word2Vec (skip-gram, 100) | `saved_models/W2V/skip-gram/100/word2vec_skip-gram_100.model` |
-| Logistic regression (skip-gram, 100) | `saved_models/W2V/skip-gram/100/w2v_skip-gram_100_Logistic regression.joblib` |
-| Linear SVM (skip-gram, 100) | `saved_models/W2V/skip-gram/100/w2v_skip-gram_100_Linear SVM.joblib` |
-| Naive Bayes (skip-gram, 100) | `saved_models/W2V/skip-gram/100/w2v_skip-gram_100_Naive Bayes.joblib` |
-| Random Forest (skip-gram, 100) | `saved_models/W2V/skip-gram/100/w2v_skip-gram_100_Random Forest.joblib` |
-| Gradient Boosting (skip-gram, 100) | `saved_models/W2V/skip-gram/100/w2v_skip-gram_100_Gradient Boosting.joblib` |
-| Model Word2Vec (skip-gram, 300) | `saved_models/W2V/skip-gram/300/word2vec_skip-gram_300.model` |
-| ↳ vektorji besed, naložijo se samodejno | `saved_models/W2V/skip-gram/300/word2vec_skip-gram_300.model.wv.vectors.npy` |
-| ↳ uteži, naložijo se samodejno | `saved_models/W2V/skip-gram/300/word2vec_skip-gram_300.model.syn1neg.npy` |
-| Logistic regression (skip-gram, 300) | `saved_models/W2V/skip-gram/300/w2v_skip-gram_300_Logistic regression.joblib` |
-| Linear SVM (skip-gram, 300) | `saved_models/W2V/skip-gram/300/w2v_skip-gram_300_Linear SVM.joblib` |
-| Naive Bayes (skip-gram, 300) | `saved_models/W2V/skip-gram/300/w2v_skip-gram_300_Naive Bayes.joblib` |
-| Random Forest (skip-gram, 300) | `saved_models/W2V/skip-gram/300/w2v_skip-gram_300_Random Forest.joblib` |
-| Gradient Boosting (skip-gram, 300) | `saved_models/W2V/skip-gram/300/w2v_skip-gram_300_Gradient Boosting.joblib` |
+| Model Word2Vec (CBOW, 100) | `W2V/CBOW/100/word2vec_CBOW_100.model` |
+| Logistic regression (CBOW, 100) | `W2V/CBOW/100/w2v_CBOW_100_Logistic regression` |
+| Linear SVM (CBOW, 100) | `W2V/CBOW/100/w2v_CBOW_100_Linear SVM` |
+| Naive Bayes (CBOW, 100) | `W2V/CBOW/100/w2v_CBOW_100_Naive Bayes` |
+| Random Forest (CBOW, 100) | `W2V/CBOW/100/w2v_CBOW_100_Random Forest` |
+| Gradient Boosting (CBOW, 100) | `W2V/CBOW/100/w2v_CBOW_100_Gradient Boosting` |
+| Model Word2Vec (CBOW, 300) | `W2V/CBOW/300/word2vec_CBOW_300.model` |
+| Logistic regression (CBOW, 300) | `W2V/CBOW/300/w2v_CBOW_300_Logistic regression` |
+| Linear SVM (CBOW, 300) | `W2V/CBOW/300/w2v_CBOW_300_Linear SVM` |
+| Naive Bayes (CBOW, 300) | `W2V/CBOW/300/w2v_CBOW_300_Naive Bayes` |
+| Random Forest (CBOW, 300) | `W2V/CBOW/300/w2v_CBOW_300_Random Forest` |
+| Gradient Boosting (CBOW, 300) | `W2V/CBOW/300/w2v_CBOW_300_Gradient Boosting` |
+| Model Word2Vec (skip-gram, 100) | `W2V/skip-gram/100/word2vec_skip-gram_100.model` |
+| Logistic regression (skip-gram, 100) | `W2V/skip-gram/100/w2v_skip-gram_100_Logistic regression` |
+| Linear SVM (skip-gram, 100) | `W2V/skip-gram/100/w2v_skip-gram_100_Linear SVM` |
+| Naive Bayes (skip-gram, 100) | `W2V/skip-gram/100/w2v_skip-gram_100_Naive Bayes` |
+| Random Forest (skip-gram, 100) | `W2V/skip-gram/100/w2v_skip-gram_100_Random Forest` |
+| Gradient Boosting (skip-gram, 100) | `W2V/skip-gram/100/w2v_skip-gram_100_Gradient Boosting` |
+| Model Word2Vec (skip-gram, 300) | `W2V/skip-gram/300/word2vec_skip-gram_300.model` |
+| Logistic regression (skip-gram, 300) | `W2V/skip-gram/300/w2v_skip-gram_300_Logistic regression` |
+| Linear SVM (skip-gram, 300) | `W2V/skip-gram/300/w2v_skip-gram_300_Linear SVM` |
+| Naive Bayes (skip-gram, 300) | `W2V/skip-gram/300/w2v_skip-gram_300_Naive Bayes` |
+| Random Forest (skip-gram, 300) | `W2V/skip-gram/300/w2v_skip-gram_300_Random Forest` |
+| Gradient Boosting (skip-gram, 300) | `W2V/skip-gram/300/w2v_skip-gram_300_Gradient Boosting` |
 
 ### GloVe
 
-| Vsebina | Pot |
+| Vsebina | Ime za `load_model` |
 |---|---|
-| Logistic regression (GloVe, 100) | `saved_models/glove/glove_Logistic regression.joblib` |
-| Linear SVM (GloVe, 100) | `saved_models/glove/glove_Linear SVM.joblib` |
-| Naive Bayes (GloVe, 100) | `saved_models/glove/glove_Naive Bayes.joblib` |
-| Random Forest (GloVe, 100) | `saved_models/glove/glove_Random Forest.joblib` |
-| Gradient Boosting (GloVe, 100) | `saved_models/glove/glove_Gradient Boosting.joblib` |
-| Rezultati GloVe | `saved_models/glove/results_glove.joblib` |
+| Logistic regression (GloVe, 100) | `glove/glove_Logistic regression` |
+| Linear SVM (GloVe, 100) | `glove/glove_Linear SVM` |
+| Naive Bayes (GloVe, 100) | `glove/glove_Naive Bayes` |
+| Random Forest (GloVe, 100) | `glove/glove_Random Forest` |
+| Gradient Boosting (GloVe, 100) | `glove/glove_Gradient Boosting` |
 
 ### Rezultati
 
-| Vsebina | Pot |
+| Vsebina | Ime za `load_model` |
 |---|---|
-| Rezultati TF-IDF | `saved_models/results_TF-IDF.joblib` |
-| Rezultati Word2Vec | `saved_models/results_w2v.joblib` |
+| Rezultati TF-IDF | `results_TF-IDF` |
+| Rezultati Word2Vec | `results_w2v` |
+| Rezultati GloVe | `glove/results_glove` |
 
-Datoteke modelov velikosti 300 morajo ostati skupaj v isti mapi in jih ne smemo preimenovati.
+Modela Word2Vec velikosti 300 imata poleg `.model` še datoteki `.model.wv.vectors.npy` in `.model.syn1neg.npy`. Ostati morata v isti mapi in ju ne smemo preimenovati. `load_model` ju naloži samodejno.
